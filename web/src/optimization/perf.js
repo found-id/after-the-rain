@@ -1,0 +1,10 @@
+// Pengukur nyata: waktu frame CPU, waktu GPU (EXT_disjoint_timer_query_webgl2), draw call, segitiga, memori.
+export class Perf{constructor(gl,renderer){this.gl=gl;this.r=renderer;this.ext=gl.getExtension('EXT_disjoint_timer_query_webgl2');this.q=[];this.gpu=0;this.t=[];this.fps=0;this.ms=0;this.low=0;this.calls=this.tris=0;renderer.info.autoReset=false}
+ begin(){this.r.info.reset();if(this.ext&&!this.act&&this.q.length<5){this.act=this.gl.createQuery();this.gl.beginQuery(this.ext.TIME_ELAPSED_EXT,this.act)}}
+ end(dt){const i=this.r.info.render;this.calls=i.calls;this.tris=i.triangles;if(this.act){this.gl.endQuery(this.ext.TIME_ELAPSED_EXT);this.q.push(this.act);this.act=null}
+  while(this.q.length&&this.gl.getQueryParameter(this.q[0],this.gl.QUERY_RESULT_AVAILABLE)){const q=this.q.shift();if(!this.gl.getParameter(this.ext.GPU_DISJOINT_EXT)){const v=this.gl.getQueryParameter(q,this.gl.QUERY_RESULT)/1e6;this.gpu=this.gpu?this.gpu*.92+v*.08:v}this.gl.deleteQuery(q)}
+  this.t.push(dt);if(this.t.length>120)this.t.shift();const s=this.t.reduce((a,b)=>a+b,0)/this.t.length;this.ms=s*1000;this.fps=1/s;const w=[...this.t].sort((a,b)=>b-a);this.low=1/(w[Math.floor(w.length*.01)]||s)}
+ text(w,h,scale){const m=this.r.info.memory,p=performance.memory;return `${this.fps.toFixed(0)} FPS   1% ${this.low.toFixed(0)}\n${this.ms.toFixed(1)} ms frame   ${this.ext?this.gpu.toFixed(1)+' ms GPU':'GPU timer n/a'}\n${this.calls} draw   ${(this.tris/1e6).toFixed(2)} M tri\n${w}×${h} (${Math.round(scale*100)}%)\n${m.textures} tekstur   ${m.geometries} geometri${p?`\n${(p.usedJSHeapSize/1048576).toFixed(0)} MB JS heap`:''}`}}
+// Resolusi adaptif: menuruti target FPS dengan histeresis supaya tidak berdenyut.
+export class Adaptive{constructor(){this.s=1;this.t=0}
+ step(dt,perf,target,on){if(!on){const c=this.s!=1;this.s=1;return c}this.t+=dt;if(this.t<1.2)return false;this.t=0;const b=1000/target,g=Math.max(perf.gpu||0,0),load=g?g/b:perf.fps<target*.93?1.1:.8,o=this.s;if(load>.97)this.s=Math.max(.5,this.s*Math.max(.86,Math.sqrt(.88/load)));else if(load<.74&&this.s<1)this.s=Math.min(1,this.s*1.05);return Math.abs(o-this.s)>.012}}

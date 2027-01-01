@@ -1,0 +1,7 @@
+{
+ "name": "after-the-rain",
+ "private": true,
+ "type": "module",
+ "scripts": { "build": "node tools/build.mjs", "start": "node tools/serve.mjs 8080 --open" },
+ "devDependencies": { "esbuild": "^0.25.0" }
+}

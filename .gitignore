@@ -1,0 +1,20 @@
+# Unreal Engine build & cache artifacts
+unreal-engine/Binaries/
+unreal-engine/Intermediate/
+unreal-engine/DerivedDataCache/
+unreal-engine/Saved/
+unreal-engine/.vs/
+unreal-engine/*.sln
+unreal-engine/__pycache__/
+unreal-engine/bangun_log.txt
+unreal-engine/Rilis/
+unreal-engine/Build/Windows/FileOpenOrder/
+unreal-engine/Plugins/
+
+# Web dependencies & build output
+web/node_modules/
+web/dist/
+
+# OS / Editor
+.DS_Store
+Thumbs.db

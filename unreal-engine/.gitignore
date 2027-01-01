@@ -1,0 +1,11 @@
+Binaries/
+Intermediate/
+DerivedDataCache/
+Saved/
+.vs/
+*.sln
+__pycache__/
+bangun_log.txt
+Rilis/
+Build/Windows/FileOpenOrder/
+Plugins/

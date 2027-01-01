@@ -1,0 +1,42 @@
+{
+ "FileVersion": 3,
+ "EngineAssociation": "5.9",
+ "Category": "",
+ "Description": "After the Rain - Lakeside",
+ "Modules": [
+  {
+   "Name": "AfterTheRain",
+   "Type": "Runtime",
+   "LoadingPhase": "Default"
+  }
+ ],
+ "Plugins": [
+  {
+   "Name": "PythonScriptPlugin",
+   "Enabled": true
+  },
+  {
+   "Name": "EditorScriptingUtilities",
+   "Enabled": true
+  },
+  {
+   "Name": "XeSS",
+   "Enabled": true
+  },
+  {
+   "Name": "FSR",
+   "Enabled": true
+  },
+  {
+   "Name": "Reflex",
+   "Enabled": true
+  },
+  {
+   "Name": "DLSS",
+   "Enabled": true
+  }
+ ],
+ "TargetPlatforms": [
+  "Windows"
+ ]
+}
